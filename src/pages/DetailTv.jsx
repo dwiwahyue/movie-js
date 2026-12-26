@@ -33,59 +33,67 @@ const DetailTv = () => {
   return (
     <>
       {/* Poster utama */}
-      <div className="relative h-96 w-full flex flex-row overflow-hidden">
+      <div className="relative min-h-96 w-full flex items-center">
         <div
           className="absolute inset-0 bg-cover bg-center brightness-50 contrast-100"
           style={{ backgroundImage: `url(${imageUrl(detail.backdrop_path)})` }}
         />
-        <div className="relative z-10 flex flex-row text-white">
-          <div>
+        <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-4 md:gap-6 p-4 md:p-6 w-full text-white">
+          <div className="shrink-0">
             <img
-              className="w-60 rounded m-3.5"
+              className="w-44 sm:w-52 md:w-60 rounded shadow-lg"
               src={imageUrl(detail.poster_path)}
               alt={detail.name}
             />
           </div>
-          <div className="flex mt-1.5 flex-col gap-2.5 w-3/4">
-            <h2 className="text-5xl font-bold ">
+          <div className="flex flex-col gap-2.5 w-full md:flex-1 text-center md:text-left">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold">
               {detail.name} &#40;{detail.first_air_date.split("-")[0]}
               &#41;
             </h2>
-            <p>
-              &bull; {detail.first_air_date}
-              <span className="ml-1">
+            <p className="text-sm sm:text-base flex flex-wrap justify-center md:justify-start gap-x-2 gap-y-1">
+              <span>&bull; {detail.first_air_date}</span>
+              <span>
                 &bull;{" "}
                 {detail.genres.map((genre) => (
-                  <span>{genre.name}, </span>
+                  <span key={genre.id}>{genre.name}, </span>
                 ))}
               </span>
               <span>
                 &bull; {h}h {m}m
               </span>
             </p>
-            <div className="flex flex-row gap-1 items-center">
-              <p className="font-bold text-lg">
+            <div className="flex flex-row gap-3 items-center justify-center md:justify-start">
+              <p className="font-bold text-base sm:text-lg">
                 {detail.vote_average.toFixed(1)}/10
               </p>
 
-              <Link to={trailerUrl(result.key)}>
-                <button className="px-1 text-white font-bold rounded-2xl w-30 h-10 hover:text-gray-300 hover:underline">
+              <Link to={trailerUrl(result.key)} target="blank">
+                <button className="px-2 text-white font-bold rounded-2xl h-10 hover:text-gray-300 hover:underline flex items-center gap-1">
                   <CaretRightOutlined />
                   Play Trailer
                 </button>
               </Link>
             </div>
-            <h3 className="italic text-2xl">{detail.tagline}</h3>
-            <h4 className="font-bold text-3xl">Overview</h4>
-            <p className=" text-wrap">{detail.overview}</p>
+            <h3 className="italic text-lg sm:text-xl md:text-2xl">
+              {detail.tagline}
+            </h3>
+            <h4 className="font-bold text-xl sm:text-2xl md:text-3xl">
+              Overview
+            </h4>
+            <p className="text-sm sm:text-base leading-relaxed">
+              {detail.overview}
+            </p>
           </div>
         </div>
       </div>
 
       {/* Cast */}
       <div>
-        <h3 className="text-3xl ml-3 font-bold">Top 10 Billed Cast</h3>
-        <div className="flex flex-row m-3 gap-4 overflow-auto">
+        <h3 className="text-2xl md:text-3xl ml-3 font-bold mt-5">
+          Top 10 Billed Cast
+        </h3>
+        <div className="flex flex-row m-3 gap-4 overflow-x-auto pb-4">
           {actorList.slice(0, 10).map((actor) => (
             <CardMovie
               key={actor.id}
